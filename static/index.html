@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learnex Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <h1>Learnex<span>Pro</span></h1>
+        <p>AI-powered finals prep for any class.</p>
+        <div class="status"><strong>AI:</strong> <span id="ai-status">Checking…</span></div>
+      </aside>
+
+      <main class="content">
+        <section class="card">
+          <h2>Account</h2>
+          <div class="row">
+            <input id="name" placeholder="Full name" />
+            <input id="email" placeholder="Email" />
+            <input id="password" type="password" placeholder="Password (8+)" />
+          </div>
+          <div class="row">
+            <button id="register">Create account</button>
+            <button id="login" class="ghost">Login</button>
+          </div>
+          <p id="auth-msg" class="muted"></p>
+        </section>
+
+        <section class="card two-col">
+          <div>
+            <h2>Classes</h2>
+            <input id="class-title" placeholder="Class title" />
+            <textarea id="class-desc" placeholder="What are you studying?"></textarea>
+            <button id="add-class">Add class</button>
+            <ul id="classes"></ul>
+          </div>
+          <div>
+            <h2>Selected Class</h2>
+            <p id="selected-class">none</p>
+            <h3>Add Material</h3>
+            <input id="mat-title" placeholder="Material title" />
+            <input id="mat-url" placeholder="Resource link" />
+            <textarea id="mat-content" placeholder="Paste notes / text"></textarea>
+            <button id="add-material">Save + AI summary</button>
+          </div>
+        </section>
+
+        <section class="card two-col">
+          <div>
+            <h2>Mastery Tracker</h2>
+            <input id="topic" placeholder="Topic" />
+            <select id="status">
+              <option value="understood">Understood</option>
+              <option value="not-understood">Need work</option>
+            </select>
+            <textarea id="mastery-notes" placeholder="Why this status?"></textarea>
+            <button id="add-mastery">Track + AI coach tip</button>
+          </div>
+          <div>
+            <h2>Tutoring Session</h2>
+            <input id="tutor-topic" placeholder="Session topic" />
+            <input id="tutor-time" type="datetime-local" />
+            <button id="book-tutor">Book + AI lesson plan</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Assessments</h2>
+          <div class="row">
+            <button data-kind="quiz" class="start-assess">New Quiz</button>
+            <button data-kind="practice" class="start-assess">Practice Test</button>
+            <button data-kind="exam" class="start-assess">Exam Simulation</button>
+          </div>
+          <div id="assessment"></div>
+          <button id="load-history" class="ghost">Load history</button>
+          <pre id="history"></pre>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

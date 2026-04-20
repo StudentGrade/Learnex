@@ -1,0 +1,77 @@
+:root {
+  --bg: #0b0d12;
+  --panel: #12161f;
+  --panel-2: #171c27;
+  --text: #eaf0ff;
+  --muted: #99a8c7;
+  --line: #273149;
+  --accent: #4f7cff;
+  --accent-2: #67d5ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, system-ui, sans-serif;
+  background: linear-gradient(160deg, #0a0c10, #0f141f 60%, #0b0d12);
+  color: var(--text);
+}
+.shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+.sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  padding: 28px 20px;
+}
+.sidebar h1 { margin: 0; font-size: 1.8rem; }
+.sidebar h1 span { color: var(--accent-2); }
+.sidebar p { color: var(--muted); }
+.status { margin-top: 18px; color: var(--muted); }
+.content { padding: 24px; display: grid; gap: 16px; }
+.card {
+  background: radial-gradient(circle at top right, #1f2a45, var(--panel-2) 40%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+input, textarea, select, button, pre, ul {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+input, textarea, select {
+  margin: 6px 0;
+  background: #0d121c;
+  color: var(--text);
+  padding: 10px 12px;
+}
+textarea { min-height: 84px; }
+button {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: none;
+  color: white;
+  background: linear-gradient(90deg, var(--accent), #315ed8);
+  cursor: pointer;
+}
+button.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.muted { color: var(--muted); }
+ul { padding: 10px 14px; list-style: none; background: #0d121c; }
+li { margin-bottom: 8px; }
+pre {
+  background: #0d121c;
+  color: #c7d7ff;
+  padding: 12px;
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+@media (max-width: 1000px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
+  .two-col { grid-template-columns: 1fr; }
+}
